@@ -10,6 +10,19 @@ use PragmaRX\Coollection\Package\Coollection;
 class Collection extends Coollection
 {
     /**
+     * Iterate over the wrapped items directly.
+     *
+     * Coollection::getIterator() on Laravel collections returns another Coollection
+     * (an IteratorAggregate) instead of an Iterator, which loops forever.
+     *
+     * @return \ArrayIterator
+     */
+    public function getIterator(): \Traversable
+    {
+        return new \ArrayIterator($this->coollectizeItems(null)->getItems());
+    }
+
+    /**
      * Magic call methods.
      *
      * @param  string  $name
