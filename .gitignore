@@ -5,3 +5,7 @@
 /src/data/third-party/
 composer.phar
 composer.lock
+
+# IDE
+.idea/
+.vscode/
